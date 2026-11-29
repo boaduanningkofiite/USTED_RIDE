@@ -1,4 +1,4 @@
-# USTED_RIDE
+ USTED_RIDE
 University Shuttle Management System
 USTED RIDE – University Shuttle Management System
 
@@ -99,11 +99,9 @@ Group Members:
 4. COMFORT OKYERE       (5240100842)
 5. FRIMPONG PRINCE      (5240100843)
 
-10. Conclusion
+ Conclusion
 
 USTED RIDE demonstrates how Software Engineering concepts can be applied to develop a practical university shuttle management solution. The project provides an opportunity to apply software development, database management, testing, documentation and project management skills.
-
----
 
 Project: USTED RIDE
 Repository: USTED-RIDE
