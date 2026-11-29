@@ -15,5 +15,3 @@ This mapping follows the exact unit titles shown in the supplied table of conten
 | Unit 9 | Software Project Management | Roles, role rotation, eight-week sprint plan, risk register and progress tracking |
 | Unit 10 | Emerging Trends in Software Engineering | Responsive web application, API-based SMS integration, cloud deployment as future direction |
 
-## How to explain the links in class
-Do not only list the units. Explain one practical example for each unit. For example, Unit 3 appears when the team converts the student's need to reserve a seat into a requirement; Unit 4 appears when that interaction is modelled in UML; Unit 7 appears when the team tests whether a full shuttle rejects another reservation.
