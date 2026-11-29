@@ -1,0 +1,19 @@
+<?php
+require_once __DIR__ . '/config/app.php'; require_admin();
+if($_SERVER['REQUEST_METHOD']==='POST' && isset($_POST['add_route'])) {
+    $q=db()->prepare("INSERT INTO routes(origin,destination,description,active) VALUES(?,?,?,1)");
+    $q->execute([trim($_POST['origin']),trim($_POST['destination']),trim($_POST['description'])]);
+    flash('Route added.'); redirect('admin.php');
+}
+if($_SERVER['REQUEST_METHOD']==='POST' && isset($_POST['add_schedule'])) {
+    $q=db()->prepare("INSERT INTO schedules(route_id,departure_time,capacity,status) VALUES(?,?,?,'scheduled')");
+    $q->execute([(int)$_POST['route_id'],str_replace('T',' ',$_POST['departure_time']).':00',(int)$_POST['capacity']]);
+    flash('Schedule added.'); redirect('admin.php');
+}
+if(isset($_POST['cancel_booking'])) {
+    $q=db()->prepare("UPDATE bookings SET status='cancelled' WHERE id=?"); $q->execute([(int)$_POST['cancel_booking']]); flash('Booking status updated.'); redirect('admin.php');
+}
+$routes=db()->query("SELECT * FROM routes ORDER BY id DESC")->fetchAll();
+$schedules=db()->query("SELECT s.*,r.origin,r.destination,(SELECT COUNT(*) FROM bookings b WHERE b.schedule_id=s.id AND b.status='confirmed') booked FROM schedules s JOIN routes r ON r.id=s.route_id ORDER BY s.departure_time DESC")->fetchAll();
+$bookings=db()->query("SELECT b.*,u.name,u.email,r.origin,r.destination,s.departure_time FROM bookings b JOIN users u ON u.id=b.user_id JOIN schedules s ON s.id=b.schedule_id JOIN routes r ON r.id=s.route_id ORDER BY b.created_at DESC LIMIT 50")->fetchAll();
+?><!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="assets/style.css"><title>Admin dashboard</title></head><body><header><div class="brand">USTED<span> RIDE</span> Admin</div><nav><a href="index.php">Public site</a><a href="logout.php">Logout</a></nav></header><main><h1>Administrator dashboard</h1><?php show_flash(); ?><div class="grid"><section class="card"><h2>Add route</h2><form method="post"><input type="hidden" name="add_route" value="1"><label>Origin<input name="origin" required></label><label>Destination<input name="destination" required></label><label>Description<textarea name="description"></textarea></label><button class="btn">Save route</button></form></section><section class="card"><h2>Add schedule</h2><form method="post"><input type="hidden" name="add_schedule" value="1"><label>Route<select name="route_id"><?php foreach($routes as $r): ?><option value="<?=(int)$r['id']?>"><?=e($r['origin'])?> → <?=e($r['destination'])?></option><?php endforeach; ?></select></label><label>Departure date and time<input type="datetime-local" name="departure_time" required></label><label>Seat capacity<input type="number" name="capacity" min="1" max="100" value="20" required></label><button class="btn">Create schedule</button></form></section></div><h2>Schedules</h2><div class="card"><table><tr><th>Route</th><th>Departure</th><th>Capacity</th><th>Booked</th><th>Status</th></tr><?php foreach($schedules as $s): ?><tr><td><?=e($s['origin'])?> → <?=e($s['destination'])?></td><td><?=e($s['departure_time'])?></td><td><?=(int)$s['capacity']?></td><td><?=(int)$s['booked']?></td><td><?=e($s['status'])?></td></tr><?php endforeach; ?></table></div><h2>Recent bookings</h2><div class="card"><table><tr><th>Student</th><th>Reference</th><th>Route</th><th>Status</th><th>Action</th></tr><?php foreach($bookings as $b): ?><tr><td><?=e($b['name'])?><br><small><?=e($b['email'])?></small></td><td><?=e($b['booking_reference'])?></td><td><?=e($b['origin'])?> → <?=e($b['destination'])?></td><td><?=e($b['status'])?></td><td><?php if($b['status']==='confirmed'): ?><form method="post"><button class="btn danger" name="cancel_booking" value="<?=(int)$b['id']?>">Cancel</button></form><?php else: ?>—<?php endif; ?></td></tr><?php endforeach; ?></table></div></main></body></html>

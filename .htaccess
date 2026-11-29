@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(README\.md|SUBMISSION_CHECKLIST\.md|PROJECT_STATUS\.md)$">
+  Require all denied
+</FilesMatch>
