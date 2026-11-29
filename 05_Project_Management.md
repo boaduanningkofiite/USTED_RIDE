@@ -3,7 +3,7 @@ Software Project Management: Team, Sprints and Risks
 | Member | Initial role | Main responsibility |
 |---|---|---|
 | KOFI ANNING BOADU | Project Manager | Schedule, coordination, progress tracking |
-|COMFORT OKYERE AND FRIMPONG PRINCE  | Lead Developer | Architecture, integration and code review |
+|COMFORT OKYERE AND FRIMPONG PRINCE  | Lead DeveloperS | Architecture, integration and code review |
 |UBORE YINANNA KWABENA  | Tester | Test cases, defect tracking and test evidence |
 | NKRUMAH JERRY | Documentation Lead | SRS, diagrams, user guide and presentation 
 
