@@ -19,8 +19,8 @@ Student: registers, logs in, views routes, books seats, views/cancels own bookin
 Administrator: manages routes and schedules and reviews/cancels bookings.
 
  Operating environment
-- PHP 8 or later
-- MySQL 5.7+/MariaDB
+- PHP 
+- MySQL 
 - Apache web server
 - Current desktop or mobile browser
 
@@ -30,25 +30,25 @@ Administrator: manages routes and schedules and reviews/cancels bookings.
 - Only an administrator account may access administration functions.
 
  Functional requirements
-Registration:** The system shall allow a student to create an account using name, email, optional phone number and password.
- Unique email:** The system shall reject registration where the email is already registered.
- Authentication:** The system shall authenticate users using email and password.
- Role access:** The system shall restrict administration pages to administrator accounts.
- Browse routes:** The system shall display active routes and future schedules.
- Availability:** The system shall calculate available seats from capacity minus confirmed bookings.
- Reserve seat:** The system shall allow an authenticated student to reserve one seat on an available scheduled departure.
-Capacity control:** The system shall prevent a booking if the departure is full, cancelled or in the past.
- Booking reference:** The system shall generate a unique booking reference for each confirmed reservation.
- Booking history:** The system shall display bookings belonging to the authenticated student only.
- Cancellation:** The system shall allow a student to cancel their own future confirmed booking.
- Route administration:** The system shall allow an administrator to add a route.
- Schedule administration:** The system shall allow an administrator to add a departure time and capacity for a route.
- Booking oversight:** The system shall allow an administrator to view recent bookings and cancel a booking.
- Notification attempt:** The system shall attempt an SMS notification when configured and log the result.
+Registration: The system shall allow a student to create an account using name, email, optional phone number and password.
+ Unique email: The system shall reject registration where the email is already registered.
+ Authentication: The system shall authenticate users using email and password.
+ Role access: The system shall restrict administration pages to administrator accounts.
+ Browse routes: The system shall display active routes and future schedules.
+ Availability: The system shall calculate available seats from capacity minus confirmed bookings.
+ Reserve seat: The system shall allow an authenticated student to reserve one seat on an available scheduled departure.
+Capacity control: The system shall prevent a booking if the departure is full, cancelled or in the past.
+ Booking reference: The system shall generate a unique booking reference for each confirmed reservation.
+ Booking history: The system shall display bookings belonging to the authenticated student only.
+ Cancellation: The system shall allow a student to cancel their own future confirmed booking.
+ Route administration: The system shall allow an administrator to add a route.
+ Schedule administration: The system shall allow an administrator to add a departure time and capacity for a route.
+ Booking oversight: The system shall allow an administrator to view recent bookings and cancel a booking.
+ Notification attempt: The system shall attempt an SMS notification when configured and log the result.
 
  Non-functional requirements
-Security:** Passwords shall be stored as password hashes, not plain text.
- Database safety:** User-supplied values shall be passed to SQL through prepared statements.
+Security: Passwords shall be stored as password hashes, not plain text.
+ Database safety: User-supplied values shall be passed to SQL through prepared statements.
  Access control: Students shall not access administrator-only functions.
    Usability: Core functions shall be accessible through clear navigation and readable forms.
   Responsiveness: Pages shall adapt to mobile and desktop screen widths.
