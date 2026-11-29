@@ -1,24 +1,19 @@
-# Software Project Management: Team, Sprints and Risks
-
-## 1. Team structure
-The lecturer specifies a team of 4–5 students and roles rotating every three weeks. For this four-member team, use the following initial allocation and rotate the roles after Week 3.
+Software Project Management: Team, Sprints and Risks
 
 | Member | Initial role | Main responsibility |
 |---|---|---|
-| Member 1 | Project Manager | Schedule, coordination, progress tracking |
-| Member 2 | Lead Developer | Architecture, integration and code review |
-| Member 3 | Tester | Test cases, defect tracking and test evidence |
-| Member 4 | Documentation Lead | SRS, diagrams, user guide and presentation |
+| KOFI ANNING BOADU | Project Manager | Schedule, coordination, progress tracking |
+|COMFORT OKYERE AND FRIMPONG PRINCE  | Lead Developer | Architecture, integration and code review |
+|UBORE YINANNA KWABENA  | Tester | Test cases, defect tracking and test evidence |
+| NKRUMAH JERRY | Documentation Lead | SRS, diagrams, user guide and presentation 
 
-Replace Member 1–4 with the actual students' names. Every member should contribute code and make Git commits.
-
-## 2. Role rotation
+ 2. Role rotation
 - Weeks 1–3: use the initial allocation above.
 - Weeks 4–6: rotate each role to the next member.
 - Weeks 7–8: rotate again where practical; retain clear responsibility for final integration and submission.
 - Keep a role-rotation record with dates and signatures.
 
-## 3. Eight-week sprint plan
+ 3. Eight-week sprint plan
 | Week | Sprint goal | Activities | Deliverable |
 |---|---|---|---|
 | 1 | Understand the problem | Identify stakeholders, problem, scope and feasibility | Project charter |
@@ -30,15 +25,7 @@ Replace Member 1–4 with the actual students' names. Every member should contri
 | 7 | Quality assurance | Unit, integration and system testing; fix defects | Test report and release candidate |
 | 8 | Finalisation | Documentation review, demo rehearsal, GitHub audit and reflections | Final submission |
 
-## 4. Sprint review and retrospective
-At the end of each sprint, record:
-- What was completed?
-- What was not completed and why?
-- What feedback was received?
-- What defects or risks were discovered?
-- What will the team change in the next sprint?
-
-## 5. Risk register
+ 5. Risk register
 | ID | Risk | Probability | Impact | Mitigation | Owner |
 |---|---|---|---|---|---|
 | R1 | Team member misses deadlines | Medium | High | Assign tasks early; weekly check-in; shared task board | Project Manager |
@@ -51,5 +38,5 @@ At the end of each sprint, record:
 | R8 | Demo environment fails | Medium | High | Rehearse on presentation laptop; keep database export and screenshots | All members |
 | R9 | Weak internet during demo | Medium | Medium | Run locally using XAMPP | Project Manager |
 
-## 6. Progress tracking
+ 6. Progress tracking
 Use a task board with columns: Backlog, To Do, In Progress, Review, Done. Each task should have an owner, due date and acceptance condition.
