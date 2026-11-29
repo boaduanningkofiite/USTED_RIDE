@@ -1,0 +1,15 @@
+:root{--navy:#10233f;--blue:#1769aa;--cyan:#e8f4fb;--ink:#182230;--muted:#64748b;--bg:#f4f7fb;--white:#fff;--red:#b42318;--green:#067647}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
+header{background:var(--navy);color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:.3px}.brand span{color:#62c6ee}
+nav a{color:white;text-decoration:none;margin:0 8px;font-weight:600;font-size:14px}
+main{width:min(1100px,92%);margin:32px auto}.hero{background:linear-gradient(120deg,#10233f,#1769aa);color:white;padding:36px;border-radius:18px;margin-bottom:24px}
+.hero h1{font-size:34px;line-height:1.15;margin:0 0 12px}.hero p{max-width:650px;color:#e2effa}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.card{background:white;border:1px solid #e5eaf1;border-radius:14px;padding:20px;box-shadow:0 5px 18px #10233f0a}
+.card h2,.card h3{margin-top:0}.muted{color:var(--muted)}.btn{display:inline-block;background:var(--blue);color:white;border:0;border-radius:8px;padding:10px 16px;text-decoration:none;font-weight:700;cursor:pointer}.btn.secondary{background:#e7eef7;color:var(--navy)}.btn.danger{background:#b42318}
+form{display:grid;gap:12px;max-width:560px}label{font-weight:700}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:white}
+table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}th,td{text-align:left;padding:12px;border-bottom:1px solid #e8edf3}th{background:#edf4fa}
+.alert{padding:12px 15px;border-radius:9px;margin:14px 0;background:#e7f6ed;color:#05603a}.alert.error{background:#feeceb;color:#912018}
+.pill{display:inline-block;padding:3px 9px;border-radius:30px;background:#e8f4fb;color:#1769aa;font-size:12px;font-weight:700}
+footer{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:600px){.hero{padding:25px}.hero h1{font-size:27px}nav a{margin:0 5px}}

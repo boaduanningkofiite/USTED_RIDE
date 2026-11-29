@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/config/app.php';
+require_once __DIR__ . '/../config/app.php';
 if ($_SERVER['REQUEST_METHOD']==='POST') {
     $name=trim($_POST['name']??''); $email=strtolower(trim($_POST['email']??''));
     $phone=trim($_POST['phone']??''); $password=$_POST['password']??'';

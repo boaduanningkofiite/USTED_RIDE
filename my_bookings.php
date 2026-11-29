@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/config/app.php'; require_login();
+require_once __DIR__ . '/../config/app.php'; require_login();
 if(isset($_POST['cancel_id'])) {
     $q=db()->prepare("UPDATE bookings SET status='cancelled' WHERE id=? AND user_id=? AND status='confirmed'");
     $q->execute([(int)$_POST['cancel_id'],current_user()['id']]);

@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/config/app.php'; require_once __DIR__ . '/services/BookingRules.php';
+require_once __DIR__ . '/../config/app.php'; require_once __DIR__ . '/../services/BookingRules.php';
 require_login();
 $id=(int)($_GET['schedule_id']??$_POST['schedule_id']??0);
 $q=db()->prepare("SELECT s.*,r.origin,r.destination FROM schedules s JOIN routes r ON r.id=s.route_id WHERE s.id=? AND r.active=1");
@@ -17,7 +17,7 @@ if($_SERVER['REQUEST_METHOD']==='POST') {
         $ins=$pdo->prepare("INSERT INTO bookings(user_id,schedule_id,booking_reference,status) VALUES(?,?,?,'confirmed')");
         $ins->execute([current_user()['id'],$id,$ref]); $bookingId=(int)$pdo->lastInsertId();
         $pdo->commit();
-        require_once __DIR__ . '/services/SmsService.php';
+        require_once __DIR__ . '/../services/SmsService.php';
         $sms=(new SmsService())->sendBookingConfirmation(current_user()['phone']??'', "USTED RIDE booking confirmed. Reference: {$ref}");
         $log=db()->prepare("INSERT INTO notification_logs(user_id,booking_id,channel,status,details) VALUES(?,?, 'SMS', ?, ?)");
         $log->execute([current_user()['id'],$bookingId,(string)$sms['status'],(string)$sms['message']]);

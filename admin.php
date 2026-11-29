@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/config/app.php'; require_admin();
+require_once __DIR__ . '/../config/app.php'; require_admin();
 if($_SERVER['REQUEST_METHOD']==='POST' && isset($_POST['add_route'])) {
     $q=db()->prepare("INSERT INTO routes(origin,destination,description,active) VALUES(?,?,?,1)");
     $q->execute([trim($_POST['origin']),trim($_POST['destination']),trim($_POST['description'])]);

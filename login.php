@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/config/app.php';
+require_once __DIR__ . '/../config/app.php';
 if ($_SERVER['REQUEST_METHOD']==='POST') {
     $email=strtolower(trim($_POST['email']??'')); $password=$_POST['password']??'';
     $q=db()->prepare("SELECT id,name,email,phone,password_hash,role FROM users WHERE email=?");
