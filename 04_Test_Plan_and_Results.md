@@ -1,23 +1,22 @@
-# Software Test Plan and Results
+ Software Test Plan and Results
 
-## 1. Purpose
+ 1. Purpose
 Verify that USTED RIDE meets its functional requirements and handles important booking conditions correctly.
 
-## 2. Test strategy
-- **Unit testing:** test isolated booking rules and booking-reference format.
-- **Integration testing:** verify PHP pages communicate with MySQL and optional SMS provider.
-- **System testing:** test student and administrator workflows in a browser.
-- **Acceptance testing:** demonstrate that the system satisfies the stated project objectives.
+ 2. Test strategy
+- Unit testing: test isolated booking rules and booking-reference format.
+- Integration testing: verify PHP pages communicate with MySQL and optional SMS provider.
+- System testing: test student and administrator workflows in a browser.
+- Acceptance testing: demonstrate that the system satisfies the stated project objectives.
 
-## 3. Test environment
-- Windows 10/11 or Linux
+3. Test environment
+- Windows  or Linux
 - XAMPP / Apache
-- PHP 8+
+- PHP 
 - MySQL or MariaDB
 - Chrome, Firefox or Edge
-- Seeded USTED RIDE database
 
-## 4. Test cases
+ 4. Test cases
 | ID | Requirement | Test action | Expected result |
 |---|---|---|---|
 | TC-01 | FR-01 | Register with valid details | Account is created |
@@ -37,7 +36,7 @@ Verify that USTED RIDE meets its functional requirements and handles important b
 | TC-15 | FR-15 | Book with SMS credentials absent | Booking succeeds; SMS marked not configured |
 | TC-16 | NFR-05 | Open pages on mobile-width screen | Layout adapts without horizontal overflow on main pages |
 
-## 5. Automated test
+ 5. Automated test
 Run:
 ```bash
 php tests/booking_rules_test.php
@@ -49,7 +48,7 @@ The script checks:
 - Over-capacity and zero/negative-capacity cases reject booking.
 - Booking references follow the `UR-XXXXXXXX` format.
 
-## 6. Results recording
+ 6. Results recording
 Do not claim tests passed until the team runs them in its own environment. Record actual evidence below.
 
 | Test ID | Actual result | Pass/Fail | Evidence / tester |
@@ -57,7 +56,7 @@ Do not claim tests passed until the team runs them in its own environment. Recor
 | TC-01 to TC-16 | To be completed during execution | Pending | Add screenshots and tester initials |
 | Automated test | Run locally and paste terminal output | Pending | Attach test output |
 
-## 7. Defect report template
+ 7. Defect report template
 - Defect ID:
 - Date found:
 - Found by:
@@ -68,5 +67,5 @@ Do not claim tests passed until the team runs them in its own environment. Recor
 - Severity:
 - Status / fix commit:
 
-## 8. Exit criteria
+ 8. Exit criteria
 All critical booking, authentication and access-control tests should pass. Any unresolved defects must be listed and explained during the demonstration.
