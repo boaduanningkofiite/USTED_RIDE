@@ -1,12 +1,12 @@
-# UML Diagrams and Software Design Document
+ UML Diagrams and Software Design Document
 
-## 1. Architecture
+ 1. Architecture
 USTED RIDE uses a simple three-layer arrangement:
-1. **Presentation layer:** browser pages in `public/`.
-2. **Application layer:** PHP request handling, authentication helpers and booking/SMS services.
-3. **Data layer:** MySQL database accessed using PDO prepared statements.
+1. Presentation layer: browser pages in `public/`.
+2. Application layer: PHP request handling, authentication helpers and booking/SMS services.
+3. Data layer  MySQL database accessed using PDO prepared statements.
 
-## 2. Use-case diagram
+2. Use-case diagram
 ```mermaid
 flowchart LR
     Student([Student])
@@ -30,7 +30,7 @@ flowchart LR
     Admin --> UC8
 ```
 
-## 3. Class diagram
+ 3. Class diagram
 ```mermaid
 classDiagram
  class User {
@@ -76,7 +76,7 @@ classDiagram
  Booking "1" --> "0..*" NotificationLog
 ```
 
-## 4. Booking activity diagram
+ 4. Booking activity diagram
 ```mermaid
 flowchart TD
  A([Start]) --> B[Student selects a schedule]
@@ -97,7 +97,7 @@ flowchart TD
  X --> M
 ```
 
-## 5. Sequence diagram
+ 5. Sequence diagram
 ```mermaid
 sequenceDiagram
  actor Student
@@ -123,7 +123,7 @@ sequenceDiagram
  end
 ```
 
-## 6. Database design / ERD
+ 6. Database design / ERD
 ```mermaid
 erDiagram
  USERS ||--o{ BOOKINGS : makes
@@ -170,18 +170,18 @@ erDiagram
  }
 ```
 
-## 7. Design principles applied
-- **Separation of concerns:** database configuration, application helpers, services and page controllers are separated.
-- **Encapsulation:** booking rules are isolated in `BookingRules.php`.
-- **Least privilege:** only administrator role can use the admin dashboard.
-- **DRY:** shared authentication, escaping and flash-message helpers are centralised.
-- **Defensive validation:** booking capacity is rechecked on the server during a transaction.
-- **Secure data access:** PDO prepared statements are used for database queries.
+ 7. Design principles applied
+- Separation of concerns: database configuration, application helpers, services and page controllers are separated.
+- Encapsulation: booking rules are isolated in `BookingRules.php`.
+- Least privilege: only administrator role can use the admin dashboard.
+- DRY: shared authentication, escaping and flash-message helpers are centralised.
+- Defensive validation: booking capacity is rechecked on the server during a transaction.
+- Secure data access: PDO prepared statements are used for database queries.
 
-## 8. Design patterns
-- **Service layer:** `BookingRules` and `SmsService` isolate business rules and external communication.
-- **Front controller concept:** public PHP endpoints receive requests and coordinate application operations.
-- **Repository-like data access:** PDO statements encapsulate database operations within each feature page.
+ 8. Design patterns
+- Service layer: `BookingRules` and `SmsService` isolate business rules and external communication.
+- Front controller concept: public PHP endpoints receive requests and coordinate application operations.
+- Repository-like data access: PDO statements encapsulate database operations within each feature page.
 
-## 9. Design limitations
+ 9. Design limitations
 This academic prototype does not yet implement CSRF tokens, full MVC routing, email verification, password reset, audit trails or a production-grade payment gateway. These are recorded as future improvements rather than claimed as completed features.
